@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/backend/app/main.py"
+    },
+    {
+      "source": "/health",
+      "destination": "/backend/app/main.py"
+    },
+    {
+      "source": "/docs",
+      "destination": "/backend/app/main.py"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "/backend/app/main.py"
+    },
+    {
+      "source": "/",
+      "destination": "/frontend/index.html"
+    },
+    {
+      "source": "/app/(.*)",
+      "destination": "/frontend/app/$1"
+    },
+    {
+      "source": "/css/(.*)",
+      "destination": "/frontend/css/$1"
+    },
+    {
+      "source": "/js/(.*)",
+      "destination": "/frontend/js/$1"
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/frontend/favicon.svg"
+    }
+  ]
+}

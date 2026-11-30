@@ -11,9 +11,17 @@ ROOT = Path(__file__).resolve().parents[2]
 def _default_data_file() -> Path:
     if os.getenv("PSGBOA_DATA_FILE"):
         return Path(os.getenv("PSGBOA_DATA_FILE"))
-    if os.getenv("VERCEL"):
+    if os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"):
         return Path("/tmp/user_data.json")
-    return ROOT / "data" / "user_data.json"
+    try:
+        data_dir = ROOT / "data"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        test_file = data_dir / ".write_test"
+        test_file.touch()
+        test_file.unlink()
+        return data_dir / "user_data.json"
+    except (OSError, PermissionError):
+        return Path("/tmp/user_data.json")
 
 
 @dataclass(frozen=True)
