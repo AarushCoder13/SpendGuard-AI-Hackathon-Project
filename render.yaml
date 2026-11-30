@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: spendguard-ai
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 8000
+      - key: PSGBOA_DATA_FILE
+        value: /var/data/user_data.json
+    disk:
+      name: spendguard-data
+      mountPath: /var/data
+      sizeGB: 1

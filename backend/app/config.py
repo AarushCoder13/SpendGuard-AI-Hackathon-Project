@@ -1,0 +1,36 @@
+"""Central settings. Every guardrail threshold lives here so it is easy to audit and change."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@dataclass(frozen=True)
+class Settings:
+    # Forecast
+    horizon_days: int = 14
+
+    # Guardrails (all amounts in rupees)
+    per_action_cap: int = 10_000      # max money moved by a single approved action
+    daily_cap: int = 25_000           # max money moved by the agent in one day
+
+    # Detection
+    overdraft_fee: int = 450                  # estimated fee used in shortfall alerts
+    price_hike_threshold_pct: float = 15.0    # alert only at or above this jump
+    silent_tolerance_pct: float = 5.0         # below this, a change is logged silently
+    unused_after_days: int = 60               # "forgotten subscription" threshold
+
+    # Where the user's own data is saved (local JSON file). Override with PSGBOA_DATA_FILE.
+    data_file: Path = Path(os.getenv("PSGBOA_DATA_FILE") or ROOT / "data" / "user_data.json")
+
+    # Optional LLM wording layer (never decides amounts or actions)
+    anthropic_api_key: str | None = os.getenv("ANTHROPIC_API_KEY") or None
+    anthropic_model: str = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+
+    frontend_dir: Path = ROOT / "frontend"
+
+
+settings = Settings()

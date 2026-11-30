@@ -1,0 +1,15 @@
+.git
+.gitignore
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+data/user_data.json
+*.zip
+docs/
+backend/tests/
+requirements-dev.txt
