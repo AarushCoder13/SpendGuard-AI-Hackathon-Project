@@ -8,6 +8,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _default_data_file() -> Path:
+    if os.getenv("PSGBOA_DATA_FILE"):
+        return Path(os.getenv("PSGBOA_DATA_FILE"))
+    if os.getenv("VERCEL"):
+        return Path("/tmp/user_data.json")
+    return ROOT / "data" / "user_data.json"
+
+
 @dataclass(frozen=True)
 class Settings:
     # Forecast
@@ -24,7 +32,8 @@ class Settings:
     unused_after_days: int = 60               # "forgotten subscription" threshold
 
     # Where the user's own data is saved (local JSON file). Override with PSGBOA_DATA_FILE.
-    data_file: Path = Path(os.getenv("PSGBOA_DATA_FILE") or ROOT / "data" / "user_data.json")
+    data_file: Path = _default_data_file()
+
 
     # Optional LLM wording layer (never decides amounts or actions)
     anthropic_api_key: str | None = os.getenv("ANTHROPIC_API_KEY") or None
