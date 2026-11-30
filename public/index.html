@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c18">
+  <title>SpendGuard AI — Autonomous Financial Foresight & Bill Protection</title>
+  <meta name="description" content="An agentic financial guardian that forecasts cash-flow risk 14 days in advance, catches stealth price increases and duplicate subscriptions, and executes preventive guardrails with your explicit consent.">
+  <meta property="og:title" content="SpendGuard AI — Autonomous Financial Foresight & Bill Protection">
+  <meta property="og:description" content="Predict cash-flow risk. Catch stealth bills. Keep full control with cryptographic audit receipts.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/index.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="SpendGuard AI home">
+      <span class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </span>
+      <span>SpendGuard<span class="brand-ai"> AI</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#platform">Platform</a>
+      <a href="#preview-section">Interactive Demo</a>
+      <a href="#workflow">How It Works</a>
+      <a href="#intelligence">Intelligence</a>
+      <a href="#trust">Trust & Guardrails</a>
+    </nav>
+    <div class="nav-right">
+      <span class="sandbox-pill"><span class="pulse-dot"></span> SIMULATED SANDBOX</span>
+      <a class="nav-cta" href="/app/app.html">Launch App <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> AUTONOMOUS AGENTIC FINANCE · BUILT FOR TOMORROW</div>
+        <h1>Your money.<br><span class="gradient-text">One step ahead.</span></h1>
+        <p class="lead">Traditional banking tells you what already left your wallet. <strong>SpendGuard AI</strong> looks 14 days into the future — predicting cash-flow shortfalls, flagging stealth subscription hikes, and executing mathematically verified safeguards with your explicit consent.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="/app/app.html">
+            <span>Open Guardian Dashboard</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="button secondary" href="#preview-section">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span>Interactive Preview</span>
+          </a>
+        </div>
+        <div class="hero-proof">
+          <span class="proof-item"><span class="proof-icon">✓</span> 100% Consent Gated</span>
+          <span class="proof-divider">·</span>
+          <span class="proof-item"><span class="proof-icon">✓</span> Deterministic Math Engine</span>
+          <span class="proof-divider">·</span>
+          <span class="proof-item"><span class="proof-icon">✓</span> SHA-256 Audit Trail</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE HERO PREVIEW -->
+      <div id="preview-section" class="hero-visual" aria-label="SpendGuard financial forecast dashboard preview">
+        <div class="visual-glow"></div>
+        <div class="mock-window">
+          <div class="mock-top">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <div class="mock-title">
+              <span class="security-shield">🛡️</span>
+              <span>SPENDGUARD INTELLIGENCE ENGINE</span>
+            </div>
+            <span class="live-label"><b class="pulse-live"></b> AUTONOMOUS GUARDIAN</span>
+          </div>
+
+          <!-- SCENARIO SWITCHER TABS -->
+          <div class="scenario-bar" role="tablist" aria-label="Demonstration scenarios">
+            <button class="scenario-btn active" data-scenario="overdraft" type="button" role="tab" aria-selected="true">
+              <span class="scenario-dot warn"></span> Rent Shortfall
+            </button>
+            <button class="scenario-btn" data-scenario="pricehike" type="button" role="tab" aria-selected="false">
+              <span class="scenario-dot hike"></span> +40% Price Spike
+            </button>
+            <button class="scenario-btn" data-scenario="duplicate" type="button" role="tab" aria-selected="false">
+              <span class="scenario-dot dupe"></span> Duplicate Plan
+            </button>
+            <button class="scenario-btn" data-scenario="safe" type="button" role="tab" aria-selected="false">
+              <span class="scenario-dot safe"></span> Safeguard Executed
+            </button>
+          </div>
+
+          <!-- MOCK STATS -->
+          <div class="mock-balance-card">
+            <div>
+              <small id="previewAccountLabel">EVERYDAY CHECKING ••4821</small>
+              <strong id="previewBalance">₹24,350</strong>
+            </div>
+            <div id="previewRiskChip" class="risk-chip risk">
+              <span class="risk-indicator"></span>
+              <span id="previewRiskText">Shortfall in 48h (-₹650)</span>
+            </div>
+          </div>
+
+          <!-- DYNAMIC SVG CHART CONTAINER -->
+          <div class="chart-area" id="previewChartArea">
+            <div class="chart-y" id="previewChartY">
+              <span>₹65k</span>
+              <span>₹40k</span>
+              <span>₹15k</span>
+              <span class="zero-label">₹0</span>
+              <span class="sub-label">-₹1k</span>
+            </div>
+            <svg id="previewSvg" viewBox="0 0 460 150" role="img" aria-label="Interactive forecast curve">
+              <defs>
+                <linearGradient id="heroGradient" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                  <stop offset="85%" stop-color="#38bdf8" stop-opacity="0.0"/>
+                </linearGradient>
+                <linearGradient id="riskGradient" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f87171" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#f87171" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <!-- Threshold line -->
+              <line x1="0" y1="112" x2="460" y2="112" stroke="#334155" stroke-dasharray="4 4" stroke-width="1.5"/>
+              <text x="410" y="108" fill="#64748b" font-size="9" font-family="monospace">THRESHOLD</text>
+              <!-- Path area -->
+              <path id="previewArea" d="M0,60 L60,60 L60,122 L160,122 L160,25 L460,25 L460,150 L0,150 Z" fill="url(#heroGradient)"/>
+              <!-- Line path -->
+              <path id="previewLine" d="M0,60 L60,60 L60,122 L160,122 L160,25 L460,25" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+              <!-- Dip highlight marker -->
+              <circle id="previewDot1" cx="60" cy="122" r="5.5" fill="#f87171" stroke="#070c18" stroke-width="2.5"/>
+              <circle id="previewDot2" cx="160" cy="25" r="5.5" fill="#34d399" stroke="#070c18" stroke-width="2.5"/>
+            </svg>
+            <div class="chart-x">
+              <span>TODAY</span>
+              <span>DAY 2 (Rent)</span>
+              <span>DAY 5 (Salary)</span>
+              <span>DAY 14</span>
+            </div>
+          </div>
+
+          <!-- MOCK ACTION / ALERT -->
+          <div id="previewAlert" class="mock-alert warn">
+            <div class="alert-symbol">!</div>
+            <div class="alert-content">
+              <strong id="previewAlertTitle">Upcoming Rent Shortfall: ₹650 Needed</strong>
+              <small id="previewAlertSub">HomeNest Rentals (₹25,000) debits in 48 hours. Balance is ₹24,350.</small>
+            </div>
+            <a class="alert-action-btn" href="/app/app.html" id="previewActionBtn">Solve in Demo ↗</a>
+          </div>
+
+          <div class="mock-footer">
+            <span class="footer-status"><i class="status-dot"></i> Engine status: 14-day projection synchronized</span>
+            <span class="footer-tag">SANDBOX PROTOCOL V1.1</span>
+          </div>
+        </div>
+
+        <div class="floating-badge">
+          <div class="badge-icon">🛡️</div>
+          <div>
+            <strong>Zero Blind Transfers</strong>
+            <small>Requires explicit user consent</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS TICKER -->
+    <section class="metrics" aria-label="Platform capabilities">
+      <div class="metric-item">
+        <strong>14<span> Days</span></strong>
+        <small>Continuous cash-flow forecast horizon</small>
+      </div>
+      <div class="metric-item">
+        <strong>5<span> Stages</span></strong>
+        <small>Autonomous agent loop (Monitor to Audit)</small>
+      </div>
+      <div class="metric-item">
+        <strong>100<span>%</span></strong>
+        <small>Sovereign user consent required before execution</small>
+      </div>
+      <div class="metric-item">
+        <strong>SHA-256</strong>
+        <small>Cryptographically linked audit receipts</small>
+      </div>
+    </section>
+
+    <!-- PROBLEM STATEMENT / PLATFORM SECTION -->
+    <section id="platform" class="section platform-section">
+      <div class="section-intro">
+        <div class="eyebrow">THE ARCHITECTURAL SHIFT</div>
+        <h2>Banking is reactive.<br><span class="gradient-text">SpendGuard is predictive.</span></h2>
+        <p>Traditional finance apps show charts of where your money went last month. That's an autopsy. SpendGuard AI computes deterministic balance simulations for the next 14 days, identifying overdraft cliffs and subscription traps before any money moves.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="card-glow"></div>
+          <span class="feature-number">01 / FORECAST</span>
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Deterministic Shortfall Simulation</h3>
+          <p>Models every recurring mandate, EMI, and scheduled income stream on a timeline. Pins down the exact hour when a balance dip will cause an overdraft fee.</p>
+          <div class="feature-tags">
+            <span class="tag">Zero Randomness</span>
+            <span class="tag">Overdraft Shield</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="card-glow"></div>
+          <span class="feature-number">02 / DETECT</span>
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+          <h3>Subscription & Bill Intelligence</h3>
+          <p>Scans historical billing cycles to detect silent price hikes (≥15%), duplicate mandates billed to the same service group, and forgotten memberships unused for &gt;60 days.</p>
+          <div class="feature-tags">
+            <span class="tag">Price Hike Audit</span>
+            <span class="tag">Duplicate Elimination</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="card-glow"></div>
+          <span class="feature-number">03 / SAFEGUARD</span>
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Consent-Gated Action Execution</h3>
+          <p>The agent never initiates unapproved transfers. It generates ranked preventive options (e.g. buffer transfers, mandate pauses) requiring your cryptographic approval.</p>
+          <div class="feature-tags">
+            <span class="tag">Human-In-The-Loop</span>
+            <span class="tag">Strict Caps</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (WORKFLOW PIPELINE) -->
+    <section id="workflow" class="workflow-section">
+      <div class="workflow-header">
+        <div class="section-intro">
+          <div class="eyebrow">CONTINUOUS 5-STAGE PIPELINE</div>
+          <h2>From telemetry<br><span class="gradient-text">to verifiable safety.</span></h2>
+          <p>SpendGuard does not guess or hallucinate financial transactions. A strictly separated deterministic agent loop connects monitoring, mathematics, and accountable execution.</p>
+        </div>
+      </div>
+      <div class="workflow-list">
+        <div class="workflow-item">
+          <span class="step-num">01</span>
+          <div class="step-body">
+            <h3>Stage 1: Monitor Telemetry</h3>
+            <p>Ingests active balances, savings pockets, scheduled UPI AutoPay mandates, NACH debits, and verified income dates into an immutable state store.</p>
+          </div>
+          <div class="step-badge">REAL-TIME</div>
+        </div>
+
+        <div class="workflow-item">
+          <span class="step-num">02</span>
+          <div class="step-body">
+            <h3>Stage 2: Deterministic Simulation</h3>
+            <p>Calculates rolling day-by-day account balances across the 14-day horizon. Applies debits conservatively before credits to guarantee worst-case safety.</p>
+          </div>
+          <div class="step-badge">MATHEMATICAL</div>
+        </div>
+
+        <div class="workflow-item">
+          <span class="step-num">03</span>
+          <div class="step-body">
+            <h3>Stage 3: Proposal & Planning</h3>
+            <p>Identifies all liquidity gaps and subscription anomalies. Formulates ranked preventive actions, evaluating savings bucket ranks and essential bill tags.</p>
+          </div>
+          <div class="step-badge">RANKED OPTIONS</div>
+        </div>
+
+        <div class="workflow-item">
+          <span class="step-num">04</span>
+          <div class="step-body">
+            <h3>Stage 4: Sovereign Consent Gate</h3>
+            <p>Presents the exact transfer amount, source account, and target merchant. Rejection blocks the action completely; approval requires exact parameter matches.</p>
+          </div>
+          <div class="step-badge highlight">EXPLICIT CONSENT</div>
+        </div>
+
+        <div class="workflow-item">
+          <span class="step-num">05</span>
+          <div class="step-body">
+            <h3>Stage 5: Audit & Tamper-Evident Receipts</h3>
+            <p>Executes approved sandbox operations, computes the updated forecast, and mints an immutable receipt chained to the ledger using SHA-256 hashes with 1-click Undo.</p>
+          </div>
+          <div class="step-badge">CRYPTOGRAPHIC</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTELLIGENCE SHOWCASE SECTION -->
+    <section id="intelligence" class="section intelligence-section">
+      <div class="section-intro">
+        <div class="eyebrow">SUBSCRIPTION INTELLIGENCE</div>
+        <h2>Eliminate recurring leaks.<br><span class="gradient-text">Keep what matters.</span></h2>
+        <p>Most consumers lose thousands every year to forgotten trials, sneaky 30-40% price hikes, and duplicate subscriptions. SpendGuard AI continuously audits your recurring footprint.</p>
+      </div>
+
+      <div class="intel-grid">
+        <div class="intel-card">
+          <div class="intel-head">
+            <span class="intel-pill hike">PRICE HIKE ALERT</span>
+            <span class="intel-meta">Auto-detected</span>
+          </div>
+          <h4>StreamFlix Premium</h4>
+          <p class="intel-desc">Monthly charge increased from ₹350 baseline to ₹490 (+40.0% surge).</p>
+          <div class="intel-bar-chart">
+            <div class="chart-col"><span>₹350</span><div class="col-bar" style="height: 50px;"></div><small>Cycle 1</small></div>
+            <div class="chart-col"><span>₹350</span><div class="col-bar" style="height: 50px;"></div><small>Cycle 2</small></div>
+            <div class="chart-col"><span>₹350</span><div class="col-bar" style="height: 50px;"></div><small>Cycle 3</small></div>
+            <div class="chart-col hike"><span>₹490</span><div class="col-bar hike" style="height: 70px;"></div><small>Next</small></div>
+          </div>
+          <div class="intel-action">Recommendation: Pause before next auto-debit or review tier.</div>
+        </div>
+
+        <div class="intel-card">
+          <div class="intel-head">
+            <span class="intel-pill dupe">DUPLICATE SERVICE</span>
+            <span class="intel-meta">Service Grouping</span>
+          </div>
+          <h4>MusicWave Streaming</h4>
+          <p class="intel-desc">Two active mandates detected for the same entertainment service: MusicWave Premium (₹119) and MusicWave Duo (₹149).</p>
+          <div class="intel-dupe-box">
+            <div class="dupe-row"><span>Active & In-Use:</span> <strong>MusicWave Premium (₹119)</strong></div>
+            <div class="dupe-row redundant"><span>Redundant & Dormant:</span> <strong>MusicWave Duo (₹149)</strong></div>
+          </div>
+          <div class="intel-action">Recommendation: One-tap pause saves ₹1,788 annually.</div>
+        </div>
+
+        <div class="intel-card">
+          <div class="intel-head">
+            <span class="intel-pill unused">DORMANT PLAN</span>
+            <span class="intel-meta">&gt; 60 Days Inactive</span>
+          </div>
+          <h4>FitPass Membership</h4>
+          <p class="intel-desc">Last facility visit or app check-in was 74 days ago. Ongoing monthly auto-debit of ₹1,200.</p>
+          <div class="dormancy-meter">
+            <div class="meter-bar"><div class="meter-fill" style="width: 82%;"></div></div>
+            <div class="meter-labels"><span>Threshold: 60d</span><strong class="warn">Current: 74d</strong></div>
+          </div>
+          <div class="intel-action">Recommendation: Gentle suggestion to cancel or suspend.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST & SAFETY SECTION -->
+    <section id="trust" class="trust-section">
+      <div class="trust-copy">
+        <div class="eyebrow">SAFETY BY DESIGN</div>
+        <h2>Autonomy must never<br><span class="gradient-text">outrun user consent.</span></h2>
+        <p>In high-stakes financial operations, generative AI hallucinations are catastrophic. SpendGuard implements strict isolation between language wording, deterministic calculations, and execution authority.</p>
+        <ul class="trust-features">
+          <li><strong>Zero Real-Money Risk:</strong> Pure sandbox simulation for hackathons and demonstration.</li>
+          <li><strong>Internal Accounts Only:</strong> The agent can only transfer between user-owned buckets. External transfers are physically impossible.</li>
+          <li><strong>Strict Financial Caps:</strong> Maximum ₹10,000 per action; maximum ₹25,000 daily cumulative cap.</li>
+          <li><strong>Essential Bill Protection:</strong> Rent, utility bills, and EMIs are flagged as essential and can never be paused.</li>
+        </ul>
+        <a class="button secondary" href="/app/app.html">Test Guardrails in Live Demo →</a>
+      </div>
+
+      <div class="trust-panel">
+        <div class="panel-header">
+          <span class="panel-icon">🔒</span>
+          <h3>Security & Guardrail Architecture</h3>
+        </div>
+        <div class="trust-rows">
+          <div class="trust-row">
+            <span class="trust-check">✓</span>
+            <div>
+              <strong>Strict Consent Verification</strong>
+              <small>Execution fails with HTTP 409 if approved amount or destination differs by 1 rupee.</small>
+            </div>
+          </div>
+          <div class="trust-row">
+            <span class="trust-check">✓</span>
+            <div>
+              <strong>Cryptographic Hash Chaining</strong>
+              <small>Receipts are linked via SHA-256 blocks; any alteration immediately breaks chain verification.</small>
+            </div>
+          </div>
+          <div class="trust-row">
+            <span class="trust-check">✓</span>
+            <div>
+              <strong>Instant 1-Click Reversal</strong>
+              <small>Transfers and pause actions can be undone instantly from the audit receipts view.</small>
+            </div>
+          </div>
+          <div class="trust-row">
+            <span class="trust-check">✓</span>
+            <div>
+              <strong>Zero Secret Exposure</strong>
+              <small>No API keys, credentials, or personal bank secrets exist on the client side.</small>
+            </div>
+          </div>
+        </div>
+        <div class="trust-disclaimer">
+          HACKATHON PROTOCOL · SANDBOX ENVIRONMENT · NOT A COMMERCIAL BANKING SERVICE
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="final-cta">
+      <div class="eyebrow">READY FOR A THREE-MINUTE DEMO?</div>
+      <h2>Get ahead of your<br><span class="gradient-text">financial blind spots.</span></h2>
+      <p>Explore SpendGuard AI with pre-loaded synthetic scenarios: catch the rent shortfall, pause the 40% price hike, and verify the cryptographic audit chain.</p>
+      <div class="cta-buttons">
+        <a class="button primary" href="/app/app.html">
+          <span>Launch SpendGuard Dashboard</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <small>Loads synthetic sandbox data. Completely safe and isolated.</small>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span>SpendGuard<span class="brand-ai"> AI</span></span>
+        </a>
+        <p>Proactive Spend-Guard & Bill Optimizer Agent. Engineered for high-confidence autonomous financial foresight.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong>Product</strong>
+          <a href="/app/app.html">Dashboard</a>
+          <a href="#platform">Capabilities</a>
+          <a href="#workflow">Agent Loop</a>
+        </div>
+        <div>
+          <strong>Architecture</strong>
+          <a href="/docs">FastAPI Docs</a>
+          <a href="/api/health">Health Check</a>
+          <a href="#trust">Guardrails</a>
+        </div>
+        <div>
+          <strong>Hackathon</strong>
+          <a href="/app/app.html#data">Synthetic Dataset</a>
+          <a href="/app/app.html#dashboard">Forecasting</a>
+          <a href="#top">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SpendGuard AI · Hackathon Edition · 2026</span>
+      <span>Simulated Banking Sandbox · No Real Financial Operations</span>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

@@ -3,39 +3,19 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/backend/app/main.py"
+      "destination": "/api/index.py"
     },
     {
       "source": "/health",
-      "destination": "/backend/app/main.py"
+      "destination": "/api/index.py"
     },
     {
       "source": "/docs",
-      "destination": "/backend/app/main.py"
+      "destination": "/api/index.py"
     },
     {
       "source": "/openapi.json",
-      "destination": "/backend/app/main.py"
-    },
-    {
-      "source": "/",
-      "destination": "/frontend/index.html"
-    },
-    {
-      "source": "/app/(.*)",
-      "destination": "/frontend/app/$1"
-    },
-    {
-      "source": "/css/(.*)",
-      "destination": "/frontend/css/$1"
-    },
-    {
-      "source": "/js/(.*)",
-      "destination": "/frontend/js/$1"
-    },
-    {
-      "source": "/favicon.svg",
-      "destination": "/frontend/favicon.svg"
+      "destination": "/api/index.py"
     }
   ]
 }

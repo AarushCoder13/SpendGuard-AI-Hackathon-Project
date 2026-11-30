@@ -1,4 +1,4 @@
-"""FastAPI entry point: serves the JSON API under /api and the website (frontend/) at /."""
+"""FastAPI entry point: serves the JSON API under /api and the website at /."""
 from __future__ import annotations
 
 import os
@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .config import settings
+from .config import ROOT, settings
 from .routes import router
 
 app = FastAPI(
@@ -33,30 +33,21 @@ def root_health() -> dict:
     return {"status": "ok", "app": "SpendGuard AI", "version": "1.1.0"}
 
 
-# Resolve frontend directory gracefully without throwing if missing in serverless bundles
+# Resolve frontend/public directory for local run, Docker, and Render
 def _resolve_frontend_dir() -> Path | None:
-    candidates = [
+    for c in [
         settings.frontend_dir,
+        ROOT / "public",
+        ROOT / "frontend",
+        Path.cwd() / "public",
         Path.cwd() / "frontend",
-        Path(__file__).resolve().parents[2] / "frontend",
-        Path("/var/task/frontend"),
-    ]
-    for c in candidates:
+    ]:
         if c.is_dir():
             return c
     return None
 
 
 frontend_path = _resolve_frontend_dir()
-if frontend_path:
-    # Mounted last so /api and /docs keep working
+# Only mount StaticFiles if not running in Vercel serverless environment (where Vercel CDN serves public/)
+if frontend_path and not os.getenv("VERCEL"):
     app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
-else:
-    @app.get("/")
-    def fallback_root():
-        return {
-            "status": "ok",
-            "app": "SpendGuard AI API",
-            "docs": "/docs",
-            "health": "/health",
-        }
